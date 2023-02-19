@@ -1,3 +1,7 @@
+The package provides some features through minor-mode `verilog-ext-mode`. This mode is meant to be enabled under major-modes `verilog-mode` and `verilog-ts-mode`. In order to provide some of the IDE-like features it makes use of third-party packages and binaries. Package dependencies are handled automatically by `package.el` if installing from MELPA or from `straight`.
+
+[Requirements](https://github.com/gmlarumbe/verilog-ext/wiki/Requirements)
+
 [Code formatter](https://github.com/gmlarumbe/verilog-ext/wiki/Code-formatter)
 
 [Hierarchy](https://github.com/gmlarumbe/verilog-ext/wiki/Hierarchy)
@@ -10,7 +14,7 @@
 
 [Navigation](https://github.com/gmlarumbe/verilog-ext/wiki/Navigation)
 
-[Requirements](https://github.com/gmlarumbe/verilog-ext/wiki/Requirements)
+
 
 [Tree-sitter](https://github.com/gmlarumbe/verilog-ext/wiki/Tree-sitter)
 
