@@ -1,6 +1,8 @@
+`verilog-ext` will automatically configure [apheleia](https://github.com/radian-software/apheleia) code-formatting package.
+
 ## Installation ##
 
-* Download [verible tools](https://github.com/chipsalliance/verible)
+* Download [verible tools](https://github.com/chipsalliance/verible): `verible-verilog-format`
 * Make them available to the $PATH
 
 Shell commands example:
@@ -16,8 +18,7 @@ cd verible-*/bin
 export PATH=$PWD:$PATH
 ```
 
-* Code formatter setup via [apheleia](https://github.com/radian-software/apheleia)
+## Usage
 
-<kbd>C-c C-l</kbd> `verilog-ext-code-format`
-
-To automatically format buffer after saving, just enable `apheleia-mode`: `M-x RET apheleia-mode RET`
+* To format current buffer: <kbd>C-c C-l</kbd> to run`verilog-ext-code-format`
+* To automatically format buffer after saving just enable `apheleia-mode`: `M-x RET apheleia-mode RET`
