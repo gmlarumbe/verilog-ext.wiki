@@ -1,0 +1,1 @@
+* `imenu-list` is a recommended package to visualize different levels of nesting in the hierarchy.
