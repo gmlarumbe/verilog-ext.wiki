@@ -1,5 +1,3 @@
-# Info #
-
 Hierarchy extraction is done via [Verilog-Perl](https://github.com/veripool/verilog-perl) `vhier`.
 
 ## Installation ##
