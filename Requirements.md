@@ -32,8 +32,8 @@ These should be handled automatically by `straight` or `package.el`. If you want
 * [lsp-mode](https://github.com/emacs-lsp/lsp-mode): language server protocol client
 * [ag](https://github.com/Wilfred/ag.el.git): frontend for the silversearcher, used to find parent module
 * [ripgrep](https://github.com/nlamirault/ripgrep.el.git): frontend for ripgrep, used to find parent module
-* [hydra](https://github.com/abo-abo/hydra.git): 
-* [apheleia]: tie related commands into a family of short bindings with a common prefix, used for templates
+* [hydra](https://github.com/abo-abo/hydra.git): tie related commands into a family of short bindings with a common prefix, used for templates
+* apheleia: 
 * yasnippet
 * company
 * flycheck
