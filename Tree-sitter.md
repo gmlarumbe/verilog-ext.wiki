@@ -44,6 +44,7 @@ And the following snippet could be used as an example configuration to open Veri
 
 ## Notes ##
 `verilog-ts-mode` is still not available on MELPA archive.
+
 In case you want to try it it is needed to download it manually and place it in the same dir as `verilog-ext.el`, or use `straight` with the following recipe:
 
 ```elisp
