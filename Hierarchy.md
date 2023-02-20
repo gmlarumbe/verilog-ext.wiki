@@ -24,9 +24,31 @@ And being the content of `commands.f`:
 ~/my-verilog-project/src/my_pkg.sv
 +define+SYNTHESIS+0
 ```
+After extracting the hierarchy the output will be dumped in directory "vhier" to a file named same as current top module. To customize the output file path you can set the variable `verilog-ext-vhier-output-file`.   
 
-Customize  to provide `vhier` a command file where you can add missing 
-* `vhier-outshine-mode` for hierarchy navigation
+### Navigation ###
+Hierarchy navigation is done through the minor-mode `verilog-ext-vhier-mode`. It is based on `outshine-mode` and creates the following keybindings:
+*  Hide/Show
+  * <kbd>a</kbd> `outline-show-all`
+  * <kbd>i</kbd> `outline-show-children`
+  * <kbd>h</kbd> `outline-show-children`
+  * <kbd>l</kbd> `vhier-hide-sublevels`
+  * <kbd>I</kbd> `outline-show-branches`
+  * <kbd>\;</kbd> `outline-hide-other`
+* Movement
+  * <kbd>u</kbd> `vhier-up-heading`
+  * <kbd>C-c C-u</kbd> `vhier-up-heading`
+  * <kbd>n</kbd> `vhier-next-visible-heading`
+  * <kbd>j</kbd> `vhier-next-visible-heading`
+  * <kbd>p</kbd> `vhier-previous-visible-heading`
+  * <kbd>k</kbd> `vhier-previous-visible-heading`
+  * <kbd>C-c C-n</kbd> `vhier-forward-same-level`
+  * <kbd>C-c C-p</kbd> `vhier-backward-same-level`
+* Jump
+  * <kbd>o</kbd> `verilog-ext-vhier-outline-jump-to-file`
+  * <kbd>RET</kbd> `verilog-ext-vhier-outline-jump-to-file`
+  * <kbd>C-j</kbd> `verilog-ext-vhier-outline-jump-to-file`
+
 
 
 
