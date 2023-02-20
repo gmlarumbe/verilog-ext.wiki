@@ -24,5 +24,5 @@ export PATH=$PWD:$PATH
 * To automatically format buffer after file saving simply enable `apheleia-mode`: `M-x RET apheleia-mode RET`
 * To customize the formatter command:
    * `M-x customize-group RET verilog-ext RET`
-   * Check formatter variables: `verilog-ext-formatter-column-limit`, `verilog-ext-formatter-indentation-spaces`, `verilog-ext-formatter-line-break-penalty`, etc...
+   * Set values for formatter variables: `verilog-ext-formatter-column-limit`, `verilog-ext-formatter-indentation-spaces`, `verilog-ext-formatter-line-break-penalty`, etc...
 
