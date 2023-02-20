@@ -28,7 +28,7 @@ After extracting the hierarchy the output will be dumped in directory "vhier" to
 
 ### Navigation ###
 Hierarchy navigation is done through the minor-mode `verilog-ext-vhier-mode`. It is based on `outshine-mode` and creates the following keybindings:
-*  Hide/Show
+* Hide/Show
   * <kbd>a</kbd> `outline-show-all`
   * <kbd>i</kbd> `outline-show-children`
   * <kbd>h</kbd> `outline-show-children`
