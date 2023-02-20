@@ -16,3 +16,12 @@ Functions:
 * `verilog-ext-nav-end-of-defun-dwim`
 * `verilog-ext-nav-next-dwim`
 * `verilog-ext-nav-prev-dwim`
+
+Jump to definition of module at point. Requires setting up an xref-backend via LSP, ggtags or other means. See [link](https://github.com/gmlarumbe/verilog-ext/wiki/Jump-to-definition-reference) to configure.
+
+Jump to parent module via `ag`/`ripgrep`.
+
+Context aware functions (do what I mean) depending on the file being edited.
+Modules (RTL) navigate through instances while classes (Verification) navigate through methods/defuns.
+
+
