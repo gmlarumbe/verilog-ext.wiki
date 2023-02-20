@@ -21,7 +21,7 @@ export PATH=$PWD:$PATH
 ## Usage
 
 * To format current buffer: <kbd>C-c C-l</kbd> to run `verilog-ext-code-format`
-* To automatically format buffer after file saving simply enable `apheleia-mode`: `M-x RET apheleia-mode RET
+* To automatically format buffer after file saving simply enable `apheleia-mode`: `M-x RET apheleia-mode RET`
 * To customize the formatter command:
    * `M-x customize-group RET verilog-ext RET`
    * Check formatter variables: `verilog-ext-formatter-column-limit`, `verilog-ext-formatter-indentation-spaces`, `verilog-ext-formatter-line-break-penalty`, etc...
