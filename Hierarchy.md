@@ -1,6 +1,5 @@
-Hierarchy extraction is done via [Verilog-Perl](https://github.com/veripool/verilog-perl) `vhier`.
-
-Visualize with `outline-minor-mode` and `outshine`.
+* Hierarchy extraction via [Verilog-Perl](https://github.com/veripool/verilog-perl) `vhier`
+* Visualize/navigate with `verilog-ext-vhier-mode`, based on `outline-minor-mode` and `outshine`
 
 ## Installation ##
 
