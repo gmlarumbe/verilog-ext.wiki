@@ -23,3 +23,15 @@
     (verilog-ext-eglot-set-server 've-svlangserver)
     ```
 
+## Configuration ##
+Depending on the Language Server you are using different configuration methods exist, such as YAML, JSON or TOML files placed at the workspace root. To know how to configure each Language Server refer to their respective documentation.
+
+### svlangserver ##
+Configuration of `svlangserver` can be done exclusive through Emacs customization. `lsp-mode` provides the variables `lsp-clients-svlangserver-*` used both by `lsp-mode` and by `eglot`. In addition, some functions are defined to execute server commands to build the index and extract the hierarchy:
+
+* Provided by `lsp-mode`:
+  * lsp-clients-svlangserver-build-index
+  * lsp-clients-svlangserver-report-hierarchy
+* Provided by `eglot` and `verilog-ext`:
+  * verilog-ext-eglot-svlangserver-build-index
+  * verilog-ext-eglot-svlangserver-report-hierarchy
