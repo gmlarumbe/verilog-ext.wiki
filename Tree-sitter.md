@@ -1,3 +1,11 @@
+NOTE: `verilog-ts-mode` is still not available on MELPA archive.
+In case you want to try it it is needed to download it manually and place it in the same dir as `verilog-ext.el`, or use `straight` with the following recipe:
+```elisp
+(use-package verilog-ext
+  :straight (:host github :repo "gmlarumbe/verilog-ext"
+             :files ("verilog-ext.el" "verilog-ts-mode.el" "snippets")))
+```
+
 ## `verilog-ts-mode` requirements ##
 * Emacs 29: makes use of native `treesit` API
 * Installation of `tree-sitter`
