@@ -1,5 +1,7 @@
 Hierarchy extraction is done via [Verilog-Perl](https://github.com/veripool/verilog-perl) `vhier`.
 
+Visualize with `outline-minor-mode` and `outshine`.
+
 ## Installation ##
 
 * For Ubuntu/Debian:
