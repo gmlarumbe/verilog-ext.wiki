@@ -1,4 +1,4 @@
-#### Verilog-mode ####
+## Verilog-mode ##
 
 Latest `verilog-mode` version is required since `verilog-ext` relies on much of its latest patches to work correctly.
 
@@ -14,7 +14,7 @@ Installing `verilog-ext` through MELPA or `straight` will update automatically t
 * Other installation methods 
   * Refer to [verilog-mode](https://github.com/veripool/verilog-mode) installation options
 
-#### Binaries ####
+## Binaries ##
 
 `verilog-ext` makes use of several binaries as backend engines to support IDE-like functionality. 
 
@@ -29,7 +29,7 @@ For information on how to install/configure some of these binaries refer to the 
 
 You can also check Bash script `test/scripts/setup-env.sh` used in ERT regressions.
 
-#### Packages ####
+## Packages ##
 
 These should be handled automatically by `straight` or `package.el`. 
 
