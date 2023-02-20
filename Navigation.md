@@ -13,11 +13,12 @@ If point is inside a module instantiation, it is possible to navigate to its def
 This functionality requires setting up a backend for `xref` and add it to `xref-backend-functions`. This can be done in two ways: 
 * Configuring an LSP (see [link](https://github.com/gmlarumbe/verilog-ext/wiki/Language-Server-Protocol))
 * Configuring global and `ggtags-mode`
-  * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references). For Ubuntu/Debian:
+  * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references).
     ```shell
+    # For Ubuntu/Debian systems
     sudo apt-get install global universal-ctags python3-pygments
     ```
-  * Find further installation information [here](https://github.com/leoliu/ggtags#install-global-and-plugins)
+  * Find complete installation and configuration information [here](https://github.com/leoliu/ggtags#install-global-and-plugins)
 
 
 ## Jump to parent module ##
@@ -26,14 +27,8 @@ For Ubuntu/Debian:
 ```shell
 sudo apt-get install silversearcher-ag ripgrep
 ```
+* `verilog-ext-jump-to-parent-module`
 
-For Ubuntu/Debian:
-```shell
-sudo apt-get install global universal-ctags python3-pygments silversearcher-ag ripgrep
-```
-
-
-  * `verilog-ext-jump-to-parent-module`
 
 ## Context aware dwim navigation (do what I mean) ##
 Context aware functions (do what I mean) depending on the file being edited.
