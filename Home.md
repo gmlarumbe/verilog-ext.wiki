@@ -18,5 +18,5 @@ The package provides some features through minor-mode `verilog-ext-mode`. This m
 
 [Tree-sitter](https://github.com/gmlarumbe/verilog-ext/wiki/Tree-sitter)
 
-
+[Language Server Protocol](https://github.com/gmlarumbe/verilog-ext/wiki/Language-Server-Protocol)
 
