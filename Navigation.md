@@ -22,22 +22,29 @@ This functionality requires setting up a backend for `xref` and add it to `xref-
 
 
 ## Jump to parent module ##
-Jump to parent module via `ag`/`ripgrep`.
-For Ubuntu/Debian:
+Running `verilog-ext-jump-to-parent-module` (<kbd>C-M-.</kbd>) will run `ag` or `ripgrep`, depending on the value of `verilog-ext-jump-to-parent-module-engine`, and will try to find instantiations of current file module definition on current project.
+
+To install `ag` and `ripgrep`:
+* For Ubuntu/Debian:
 ```shell
 sudo apt-get install silversearcher-ag ripgrep
 ```
-* `verilog-ext-jump-to-parent-module`
+* Manually
+  * [`ag`](https://github.com/ggreer/the_silver_searcher)
+  * [`ripgrep`](https://github.com/BurntSushi/ripgrep)
 
 
 ## Context aware dwim navigation (do what I mean) ##
-Context aware functions (do what I mean) depending on the file being edited.
-Modules (RTL) navigate through instances while classes (Verification) navigate through methods/defuns.
+Depending on the type of file being edited, the following dwim functions perform different actions.
 
-  * `verilog-ext-nav-beg-of-defun-dwim`
-  * `verilog-ext-nav-end-of-defun-dwim`
-  * `verilog-ext-nav-down-dwim`
-  * `verilog-ext-nav-up-dwim`
-  * `verilog-ext-nav-prev-dwim`
-  * `verilog-ext-nav-next-dwim`
+If current file has a module definition it will be detected as an RTL environment. Otherwise, it will be considered a Verification class-based environment.
+
+  * `verilog-ext-nav-beg-of-defun-dwim` and `verilog-ext-nav-end-of-defun-dwim`
+    * RTL: navigate through 'blocks' (module, interface, program, package, class, function, task, initial, always, generate, property, sequence and \`define)
+    * Verification: navigate through classes and methods
+  * `verilog-ext-nav-down-dwim` and `verilog-ext-nav-up-dwim`
+    * RTL: navigate through instances
+    * Verification: navigate through classes and methods
+  * `verilog-ext-nav-prev-dwim` and `verilog-ext-nav-next-dwim`
+    * RTL and Verification: navigate parenthesized and begin-end expressions or move through paragraphs forward/backward
 
