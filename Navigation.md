@@ -1,19 +1,31 @@
-## Navigate through instances inside a module ##
+## Navigate instances inside a module ##
+The following functions are defined for instance navigation:
   * `verilog-ext-find-module-instance-fwd`
   * `verilog-ext-find-module-instance-bwd`
 
-## Jump to definition/references of module at point ##
-Jump to definition of module at point. Requires setting up an xref-backend via LSP, ggtags or other means. See [link](https://github.com/gmlarumbe/verilog-ext/wiki/Jump-to-definition-reference) to configure.
+However, these are not bound to any key since they are called by `verilog-ext-nav-down-dwim` (<kbd>C-M-d</kbd>) and `verilog-ext-nav-up-dwim` (<kbd>C-M-u</kbd>) respectively, when current file has a module declaration (e.g. RTL code in most cases).
 
-For Ubuntu/Debian:
-```shell
-sudo apt-get install global universal-ctags python3-pygments silversearcher-ag ripgrep
-```
-  * `verilog-ext-jump-to-module-at-point-def`
-  * `verilog-ext-jump-to-module-at-point-ref`
+## Jump to definition/references of module at point ##
+If point is inside a module instantiation, it is possible to navigate to its definition or references:
+  * <kbd>C-c M-.</kbd> `verilog-ext-jump-to-module-at-point-def`
+  * <kbd>C-c M-?</kbd> `verilog-ext-jump-to-module-at-point-ref`
+
+This functionality requires setting up a backend for `xref` and add it to `xref-backend-functions`. This can be done in two ways: 
+* Configuring an LSP (see [link](https://github.com/gmlarumbe/verilog-ext/wiki/Language-Server-Protocol))
+* Configuring global and `ggtags-mode`
+  * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references). For Ubuntu/Debian:
+    ```shell
+    sudo apt-get install global universal-ctags python3-pygments
+    ```
+  * Find further installation information [here](https://github.com/leoliu/ggtags#install-global-and-plugins)
+
 
 ## Jump to parent module ##
 Jump to parent module via `ag`/`ripgrep`.
+For Ubuntu/Debian:
+```shell
+sudo apt-get install silversearcher-ag ripgrep
+```
 
 For Ubuntu/Debian:
 ```shell
