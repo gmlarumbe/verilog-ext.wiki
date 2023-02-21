@@ -1,4 +1,4 @@
-`verilog-ext` automatically configures [apheleia](https://github.com/radian-software/apheleia) package to make use the `verible-verilog-format` formatter.
+`verilog-ext` automatically configures [apheleia](https://github.com/radian-software/apheleia) package to make use of the `verible-verilog-format` formatter.
 
 ## Installation ##
 
