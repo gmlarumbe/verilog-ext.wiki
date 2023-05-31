@@ -30,7 +30,7 @@ And the following snippet could be used as an example configuration to open Veri
 ```elisp
 (use-package verilog-ext
   :straight (:host github :repo "gmlarumbe/verilog-ext"
-             :files ("verilog-ext.el" "verilog-ts-mode.el" "snippets"))
+             :files (:defaults "snippets" "ts-mode/*.el"))
   :after verilog-mode
   :demand
   :hook ((verilog-mode . verilog-ext-mode))
@@ -50,5 +50,5 @@ In case you want to try it or contribute it is needed to download it manually an
 ```elisp
 (use-package verilog-ext
   :straight (:host github :repo "gmlarumbe/verilog-ext"
-             :files ("verilog-ext.el" "verilog-ts-mode.el" "snippets")))
+             :files (:defaults "snippets" "ts-mode/*.el"))
 ```
