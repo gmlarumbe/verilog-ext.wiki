@@ -15,7 +15,7 @@ $ make && sudo make install
 
 Installation of grammar can be automated through the script:
 ```shell
-$ .github/scripts/install-ts-grammar.sh
+$ test/scripts/install-ts-grammar.sh
 ```
 Previous script will install `libtree-sitter-verilog.so` at `$HOME/.emacs.d/tree-sitter`.
 
