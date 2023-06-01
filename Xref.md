@@ -1,26 +1,26 @@
-# Builtin Xref Backend
+# Configuration
 
 First make sure that `xref` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
-Then, it is needed to set [workspace](#workspace) variables for file parsing and gather project tags through one of these methods:
+Then, it is needed to set [workspace](#https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and gather project tags through one of these methods:
 
-    * `M-x verilog-ext-workspace-get-tags RET`
-    * `M-x verilog-ext-workspace-get-tags-async RET`
+   * `M-x verilog-ext-workspace-get-tags RET`
+   * `M-x verilog-ext-workspace-get-tags-async RET`
 
-A tag database will be created and cached so that it is kept for future sessions.
+A tag database will be created and cached for future sessions.
 
-Finally, run `xref-find-definitions` or `xref-find-references`.
+Finally, run `xref-find-definitions` or `xref-find-references` on the tag at point.
 
 ## Pros/cons
 
 Pros:
   - Easy to setup
   - No need for external applications
-  - Supports references (no LSP server supports them)
+  - Supports references (at the time of writing no LSP server supported them)
 
 Cons:
   - Slow for large projects with many files
-  - Less precise than other backends
+  - Less accurate than other backends
 
 The builtin `xref` backend uses internal Emacs lisp parser engine to search for definitions
 and references and might not be completely accurate. For example, definitions of multiple variables

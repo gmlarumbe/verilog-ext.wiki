@@ -26,9 +26,9 @@ Example usage:
 # Backends
 
 ## Builtin
-Uses internal Emacs lisp Verilog parser to generate a database of current [workspace](#workspace) modules to extract the hierarchy.
+Uses internal Emacs lisp Verilog parser to generate a database of current [workspace](#https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
 
-It is needed to set [workspace](#workspace) variables for file parsing and analyze project modules through one of these methods:
+It is needed to set [workspace](#https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and analyze project modules through one of these methods:
     * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
     * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
 
