@@ -10,7 +10,8 @@ If point is inside a module instantiation, it is possible to navigate to its def
   * <kbd>C-c M-.</kbd> `verilog-ext-jump-to-module-at-point-def`
   * <kbd>C-c M-?</kbd> `verilog-ext-jump-to-module-at-point-ref`
 
-This functionality requires setting up a backend for `xref` and add it to `xref-backend-functions`. This can be done in two ways: 
+This functionality requires setting up a backend for `xref` and add it to `xref-backend-functions`. This can be done in three ways:
+* Configuring builtin `xref` backend (see [link](https://github.com/gmlarumbe/verilog-ext/wiki/Xref))
 * Configuring LSP (see [link](https://github.com/gmlarumbe/verilog-ext/wiki/Language-Server-Protocol))
 * Configuring global and `ggtags-mode`
   * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references).
