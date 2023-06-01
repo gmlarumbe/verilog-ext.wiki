@@ -11,7 +11,7 @@ A tag database will be created and cached for future sessions.
 
 Finally, run `xref-find-definitions` or `xref-find-references` on the tag at point.
 
-## Pros/cons
+# Pros/cons
 
 Pros:
   - Easy to setup
@@ -28,7 +28,7 @@ in one line are not supported and therefore will not be found. If you need somet
 consider alternatives from next section.
 
 
-## Alternatives
+# Alternatives
 * Configuring LSP (see [link](https://github.com/gmlarumbe/verilog-ext/wiki/Language-Server-Protocol))
 * Configuring global and `ggtags-mode`
   * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references).

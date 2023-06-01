@@ -3,7 +3,7 @@
 First make sure that `hierarchy` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
 `verilog-ext` supports two different backends to extract the hierarchy and two different frontends to visualize it.
-By default, the `builtin` backend with the `hierarchy` frontend will be chosen.
+By default the `builtin` backend with the `hierarchy` frontend will be chosen.
 
 Example usage:
 
@@ -15,9 +15,10 @@ Example usage:
   (setq verilog-ext-hierarchy-frontend 'hierarchy)
   ```
 
-- Second, analyze the hierarchy of your [workpace](#workspace):
+- Second, analyze the hierarchy of your [workpace](#workspace) by one of these two methods:
 
-    * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
+   * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
+   * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
 
 - And finally extract it by running:
 
@@ -26,11 +27,12 @@ Example usage:
 # Backends
 
 ## Builtin
-Uses internal Emacs lisp Verilog parser to generate a database of current [workspace](#https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
+Uses internal Emacs lisp SystemVerilog parser to generate a database of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
 
-It is needed to set [workspace](#https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and analyze project modules through one of these methods:
-    * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
-    * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
+It is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and analyze project modules through one of these methods:
+
+   * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
+   * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
 
 A hierarchy database will be created and cached so that it is kept for future sessions.
 
@@ -42,13 +44,15 @@ A hierarchy database will be created and cached so that it is kept for future se
   - Slower for large projects
   - Does not perform elaboration (e.g will not expand generate blocks)
 
+To configure it explicitly:
+
 ``` elisp
 (setq verilog-ext-hierarchy-backend 'builtin)
 ```
 
 If you need to override the default search of current [workpace](#workspace) files:
 ``` elisp
-(setq verilog-ext-hierarchy-builtin-dirs '("/my/dir/to/analyze1" ""/my/dir/to/analyze2""))
+(setq verilog-ext-hierarchy-builtin-dirs '("/my/dir/to/analyze1" "/my/dir/to/analyze2""))
 ```
 
 
@@ -64,13 +68,17 @@ Installation:
    ```
    * Others: https://github.com/veripool/verilog-perl#installation
 
-- Pros:
-  - Elaborates the design
-  - Faster and more reliable
+Pros and cons:
 
-- Cons:
-  - Requires external tool
-  - Harder to configure
+   - Pros:
+     - Elaborates the design
+     - Faster and more reliable
+
+   - Cons:
+     - Requires external tool
+     - Harder to configure
+
+To configure it explicitly:
 
 ``` elisp
 (setq verilog-ext-hierarchy-backend 'vhier)
@@ -143,9 +151,4 @@ The [hierarchy](https://github.com/DamienCassou/hierarchy) package is integrated
    * <kbd>o</kbd>   `verilog-ext-hierarchy-twidget-nav-open-other-window`
    * <kbd>C-o</kbd> `verilog-ext-hierarchy-twidget-nav-open-other-window`
    * <kbd>C-j</kbd> `verilog-ext-hierarchy-twidget-nav-open`
-
-
-## Provided functions and customization:
-### Navigation ###
-Hierarchy navigation is done through the minor-mode `verilog-ext-vhier-mode`. It is based on `outshine-mode` and creates the following keybindings:
 
