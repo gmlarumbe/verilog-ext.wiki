@@ -1,3 +1,29 @@
+## Context aware dwim navigation (do what I mean) ##
+Depending on the type of file being edited, the following dwim functions perform different actions.
+
+  * <kbd>C-M-a</kbd> `verilog-ext-nav-beg-of-defun-dwim`
+  * <kbd>C-M-e</kbd> `verilog-ext-nav-end-of-defun-dwim`
+  * <kbd>C-M-d</kbd> `verilog-ext-nav-down-dwim`
+  * <kbd>C-M-u</kbd> `verilog-ext-nav-up-dwim`
+  * <kbd>C-M-p</kbd> `verilog-ext-nav-prev-dwim`
+  * <kbd>C-M-n</kbd> `verilog-ext-nav-next-dwim`
+
+If current file has a module definition it will be detected as an RTL environment. Otherwise, it will be considered a Verification class-based environment.
+
+  * `verilog-ext-nav-beg-of-defun-dwim` and `verilog-ext-nav-end-of-defun-dwim`
+    * RTL
+      *  Navigate through 'blocks' (module, interface, program, package, class, function, task, initial, always, generate, property, sequence and \`define)
+    * Verification
+      *  Navigate through classes and methods
+  * `verilog-ext-nav-down-dwim` and `verilog-ext-nav-up-dwim`
+    * RTL
+      *  Navigate through instances
+    * Verification:
+      *  Navigate through classes and methods
+  * `verilog-ext-nav-prev-dwim` and `verilog-ext-nav-next-dwim`
+    * RTL and Verification:
+      *  Navigate parenthesized and begin-end expressions or move through paragraphs forward/backward
+
 ## Navigate instances inside a module ##
 The following functions are defined for instance navigation:
   * `verilog-ext-find-module-instance-fwd`
@@ -23,7 +49,7 @@ This functionality requires setting up a backend for `xref` and add it to `xref-
 
 
 ## Jump to parent module ##
-Running `verilog-ext-jump-to-parent-module` (<kbd>C-M-.</kbd>) will run `ag` or `ripgrep`, depending on the value of `verilog-ext-jump-to-parent-module-engine`, and will try to find instantiations of current file module definition on current project.
+Running `verilog-ext-workspace-jump-to-parent-module` (<kbd>C-M-.</kbd>) will run `ag` or `ripgrep`, depending on the value of `verilog-ext-jump-to-parent-module-engine`, and will try to find instantiations of current file module definition on current workspace.
 
 To install `ag` and `ripgrep`:
 * For Ubuntu/Debian:
@@ -34,18 +60,4 @@ sudo apt-get install silversearcher-ag ripgrep
   * [`ag`](https://github.com/ggreer/the_silver_searcher)
   * [`ripgrep`](https://github.com/BurntSushi/ripgrep)
 
-
-## Context aware dwim navigation (do what I mean) ##
-Depending on the type of file being edited, the following dwim functions perform different actions.
-
-If current file has a module definition it will be detected as an RTL environment. Otherwise, it will be considered a Verification class-based environment.
-
-  * `verilog-ext-nav-beg-of-defun-dwim` and `verilog-ext-nav-end-of-defun-dwim`
-    * RTL: navigate through 'blocks' (module, interface, program, package, class, function, task, initial, always, generate, property, sequence and \`define)
-    * Verification: navigate through classes and methods
-  * `verilog-ext-nav-down-dwim` and `verilog-ext-nav-up-dwim`
-    * RTL: navigate through instances
-    * Verification: navigate through classes and methods
-  * `verilog-ext-nav-prev-dwim` and `verilog-ext-nav-next-dwim`
-    * RTL and Verification: navigate parenthesized and begin-end expressions or move through paragraphs forward/backward
 
