@@ -51,6 +51,14 @@ Sometimes there might be some compilation order issues or missing arguments
 for some specific cases. This can be overcome by adding a `commands.f` command
 file in the project root for linters that support it.
 
+And being the content of `commands.f`, e.g:
+
+```
+-y ~/my-verilog-project/some-not-found-dir
+~/my-verilog-project/src/my_pkg.sv
++define+SYNTHESIS+0
+```
+
 
 ## Usage ##
 * `verilog-ext-flycheck-mode` is bound by default to <kbd>C-c C-f</kbd>.
