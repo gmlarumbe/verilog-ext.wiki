@@ -10,19 +10,47 @@ Any of the following linters:
 
 After installing, make sure that it is available on the $PATH. E.g for `verilator`:
 ```shell
-which verilator
+$ which verilator
 /usr/bin/verilator
 ```
 
 ## Configuration ##
-By default some linters (e.g. `verilator`, `svlint`) will look for modules in the list of current open Verilog files and directories to perform linting.
+The simplest way to configure different linters is through `M-x customize-group RET verilog-ext-flycheck`.
 
-Others, such as `verible`, will only lint current file without trying to find instance module definitions in other files. `verible` offers the option of configuring rules through customization of variable `verilog-ext-flycheck-verible-rules`, according to its [syntax](https://chipsalliance.github.io/verible/verilog_lint.html).
-For example, the following snippet disables the lint checks for rule `line-length` and enables checks for `parameter-type-name-style`:
+You can add extra directories and files to search for additional
+modules/classes through some of these variables. For example, to add
+the UVM sources for `slang`:
+
+``` elisp
+(setq verilog-ext-flycheck-slang-include-path (list (file-name-concat (getenv "UVM_HOME") "src")))
+(setq verilog-ext-flycheck-slang-file-list (list (file-name-concat (getenv "UVM_HOME") "src/uvm_pkg.sv")))
+```
+
+By default some linters will also look for modules/classes in the list
+of current open Verilog files and directories. To disable this
+functionality:
+
+``` elisp
+(setq verilog-ext-flycheck-use-open-buffers nil)
+```
+
+Other linters, such as `verible`, will only parse current file without trying
+to find instance module definitions in other files. `verible` offers
+the option of configuring rules through customization of variable
+`verilog-ext-flycheck-verible-rules`, according to its
+[syntax](https://chipsalliance.github.io/verible/verilog_lint.html).
+For example, the following snippet disables the lint checks for rule
+`line-length` and enables checks for `parameter-type-name-style`:
+
 ```elisp
 (setq verilog-ext-flycheck-verible-rules '("-line-length"
                                            "+parameter-type-name-style"))
 ```
+
+Sometimes there might be some compilation order issues or missing arguments
+for some specific cases. This can be overcome by adding a `commands.f` command
+file in the project root for linters that support it.
+
 
 ## Usage ##
 * `verilog-ext-flycheck-mode` is bound by default to <kbd>C-c C-f</kbd>.
