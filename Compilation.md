@@ -18,7 +18,7 @@ In this case, `commands.f` is a command file placed at the workspace
 root which might contain a file list or extra arguments for the
 command.
 
-And then run `M-x verilog-ext-workspace-compile-cmd RET`.
+And then run `M-x verilog-ext-workspace-compile-cmd RET`. <!-- TODO: Add some binding information -->
 
 ### Notes
 
