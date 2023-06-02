@@ -2,12 +2,12 @@
 
 First make sure that `hierarchy` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
-`verilog-ext` supports two different backends to extract the hierarchy and two different frontends to visualize it.
+`verilog-ext` supports two different backends to extract the hierarchy and two different frontends to display it.
 By default the `builtin` backend with the `hierarchy` frontend will be chosen.
 
 Example usage:
 
-- First setup [workpace](#workspace) and proper variable values:
+- First setup [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) and proper variable values:
 
   ``` elisp
   ;; These are the default values, unless vhier is in the $PATH
@@ -15,7 +15,7 @@ Example usage:
   (setq verilog-ext-hierarchy-frontend 'hierarchy)
   ```
 
-- Second, analyze the hierarchy of your [workpace](#workspace) by one of these two methods:
+- Second, analyze the hierarchy of your [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) by one of these two methods:
 
    * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
    * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
@@ -28,6 +28,7 @@ Example usage:
 
 ## Builtin
 Uses internal Emacs lisp SystemVerilog parser to generate a database of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
+This is the default backend unless `vhier` binary is in the $PATH.
 
 It is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and analyze project modules through one of these methods:
 
@@ -38,7 +39,6 @@ A hierarchy database will be created and cached so that it is kept for future se
 
 - Pros:
   - Easy to setup
-  - Set by default if `vhier` binary is not in the $PATH
 
 - Cons:
   - Slower for large projects
@@ -50,7 +50,7 @@ To configure it explicitly:
 (setq verilog-ext-hierarchy-backend 'builtin)
 ```
 
-If you need to override the default search of current [workpace](#workspace) files:
+If you need to override the default search of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) files:
 ``` elisp
 (setq verilog-ext-hierarchy-builtin-dirs '("/my/dir/to/analyze1" "/my/dir/to/analyze2""))
 ```
@@ -60,7 +60,7 @@ If you need to override the default search of current [workpace](#workspace) fil
 [Verilog-Perl](https://github.com/veripool/verilog-perl) `vhier` is a mature tool that reads the Verilog files
 passed on the command line and outputs a tree of all of the filenames, modules, and cells referenced by that file.
 
-Installation:
+#### Installation:
 
    * For Ubuntu/Debian:
    ```shell
@@ -68,7 +68,7 @@ Installation:
    ```
    * Others: https://github.com/veripool/verilog-perl#installation
 
-Pros and cons:
+#### Pros and cons:
 
    - Pros:
      - Elaborates the design
@@ -77,6 +77,9 @@ Pros and cons:
    - Cons:
      - Requires external tool
      - Harder to configure
+
+
+#### Configuration
 
 To configure it explicitly:
 

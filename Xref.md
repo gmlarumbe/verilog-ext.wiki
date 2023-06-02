@@ -2,7 +2,7 @@
 
 First make sure that `xref` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
-Then, it is needed to set [workspace](#https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and gather project tags through one of these methods:
+Then, it is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and gather project tags through one of these methods:
 
    * `M-x verilog-ext-workspace-get-tags RET`
    * `M-x verilog-ext-workspace-get-tags-async RET`
