@@ -60,7 +60,7 @@ If you need to override the default search of current [workspace](https://github
 [Verilog-Perl](https://github.com/veripool/verilog-perl) `vhier` is a mature tool that reads the Verilog files
 passed on the command line and outputs a tree of all of the filenames, modules, and cells referenced by that file.
 
-#### Installation:
+### Installation:
 
    * For Ubuntu/Debian:
    ```shell
@@ -68,7 +68,7 @@ passed on the command line and outputs a tree of all of the filenames, modules, 
    ```
    * Others: https://github.com/veripool/verilog-perl#installation
 
-#### Pros and cons:
+### Pros and cons:
 
    - Pros:
      - Elaborates the design
@@ -79,7 +79,7 @@ passed on the command line and outputs a tree of all of the filenames, modules, 
      - Harder to configure
 
 
-#### Configuration
+### Configuration
 
 To configure it explicitly:
 

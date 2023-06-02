@@ -6,9 +6,9 @@ Then, it might be needed to set [workspace](https://github.com/gmlarumbe/verilog
 
 ## Compilation with syntax highligting and jump to error
 
-First you need to set the variable `verilog-ext-workspace-compile-cmd` to an appropriate value.
+### Example usage
 
-Example:
+First you need to set the variable `verilog-ext-workspace-compile-cmd` to an appropriate value.
 
 ``` elisp
 (setq verilog-ext-workspace-compile-cmd "verilator --lint-only -f commands.f")
@@ -18,7 +18,9 @@ In this case, `commands.f` is a command file placed at the workspace
 root which might contain a file list or extra arguments for the
 command.
 
-* `M-x verilog-ext-workspace-compile-cmd RET`
+And then run `M-x verilog-ext-workspace-compile-cmd RET`.
+
+### Notes
 
 The supported binaries with regexps are the ones supported by `verilog-ext-flycheck`:
   * `verilator`
