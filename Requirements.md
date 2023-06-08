@@ -11,27 +11,27 @@ Installing `verilog-ext` through MELPA or `straight` will update automatically t
   :straight (:repo "veripool/verilog-mode"))
 ```
 
-* Other installation methods 
+* Other installation methods
   * Refer to [verilog-mode](https://github.com/veripool/verilog-mode) installation options
 
 ## Binaries ##
 
-`verilog-ext` makes use of several binaries as backend engines to support IDE-like functionality. 
+`verilog-ext` makes use of several binaries as backend engines to support IDE-like functionality.
 
 List of required binaries:
 - Definitions and references navigation: `global`, `gtags`, `universal-ctags`, `python`, `pygments`
 - Jump to parent module: `ag`, `ripgrep`
 - Hierarchy extraction: `vhier`
-- Linting: `verilator`, `iverilog`, `verible-verilog-lint`, `slang`, `svlint`, `xrun`/`hal`
+- Linting: `verilator`, `iverilog`, `verible-verilog-lint`, `slang`, `svlint`, `surelog`, `xrun`/`hal`
 - LSP: `hdl_checker`, `svlangserver`, `verible-verilog-ls`, `svls`, `veridian`
 
-For information on how to install/configure some of these binaries refer to the corresponding feature wiki page. 
+For information on how to install/configure some of these binaries refer to the corresponding feature wiki page.
 
 You can also check Bash script `test/scripts/setup-env.sh` used in ERT regressions.
 
 ## Packages ##
 
-These should be handled automatically by `straight` or `package.el`. 
+These should be handled automatically by `straight` or `package.el`.
 
 If you want more information about these packages to change customization or extend functionality refer to their respective websites:
 
@@ -43,8 +43,7 @@ If you want more information about these packages to change customization or ext
 * [apheleia](https://github.com/radian-software/apheleia): frontend for code formatter
 * [company](https://github.com/company-mode/company-mode): completion framework
 * [flycheck](https://www.flycheck.org/en/latest/): syntax checker for linters
-* [imenu-list](https://github.com/bmag/imenu-list): sidebar Imenu viewer
 * [outshine](https://github.com/alphapapa/outshine): extension of outline-minor-mode used to navigate design hierarchy
+* [async](https://github.com/jwiegley/emacs-async): module for doing asynchronous processing in Emacs
 
 
- 

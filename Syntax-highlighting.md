@@ -11,7 +11,7 @@ First make sure that `font-lock` has been included in `verilog-ext-feature-list`
 
 There are two methods to configure faces:
 
-* Via <kbd>M-x</kbd> `customize-group` <kbd>RET</kbd> `verilog-ext-faces`.
+* Via <kbd>M-x</kbd> `customize-group` <kbd>RET</kbd> `verilog-ext-font-lock`.
    - Customize faces and save configuration once you get the desired result
 
 * Through elisp code
@@ -25,7 +25,7 @@ There are two methods to configure faces:
     (set-face-attribute 'verilog-ext-font-lock-curly-braces-face nil      :foreground "DarkGoldenrod2")
     (set-face-attribute 'verilog-ext-font-lock-port-connection-face nil   :foreground "bisque2")
     (set-face-attribute 'verilog-ext-font-lock-dot-name-face nil          :foreground "gray70")
-    (set-face-attribute 'verilog-ext-font-lock-braces-content-face nil    :foreground "yellow green")
+    (set-face-attribute 'verilog-ext-font-lock-brackets-content-face nil  :foreground "yellow green")
     (set-face-attribute 'verilog-ext-font-lock-width-num-face nil         :foreground "chartreuse2")
     (set-face-attribute 'verilog-ext-font-lock-width-type-face nil        :foreground "sea green" :weight 'bold)
     (set-face-attribute 'verilog-ext-font-lock-module-face nil            :foreground "green1")
