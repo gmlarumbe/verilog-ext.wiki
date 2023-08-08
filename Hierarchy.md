@@ -3,8 +3,8 @@
 First make sure that `hierarchy` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
 `verilog-ext` supports two different backends to extract the hierarchy
-(builtin and vhier) and two different frontends to display it
-(hierarchy.el and outshine).
+(`builtin` and `vhier`) and two different frontends to display it
+(`hierarchy.el` and `outshine`).
 
 By default the `builtin` backend with the `hierarchy.el` frontend will be chosen.
 
