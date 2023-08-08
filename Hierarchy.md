@@ -2,8 +2,11 @@
 
 First make sure that `hierarchy` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
-`verilog-ext` supports two different backends to extract the hierarchy and two different frontends to display it.
-By default the `builtin` backend with the `hierarchy` frontend will be chosen.
+`verilog-ext` supports two different backends to extract the hierarchy
+(builtin and vhier) and two different frontends to display it
+(hierarchy.el and outshine).
+
+By default the `builtin` backend with the `hierarchy.el` frontend will be chosen.
 
 Example usage:
 
@@ -110,10 +113,26 @@ And being the content of `commands.f`:
 
 # Frontends
 
+## hierarchy.el
+The [hierarchy](https://github.com/DamienCassou/hierarchy) package is integrated into Emacs core since 28.1.
+
+`verilog-ext` provides the major mode `verilog-ext-hierarchy-twidget-nav-mode` to navigate the hierarchy with the following keybindings:
+
+   * <kbd>SPC</kbd> `widget-button-press`
+   * <kbd>C-n</kbd> `widget-forward`
+   * <kbd>n</kbd>   `widget-forward`
+   * <kbd>j</kbd>   `widget-forward`
+   * <kbd>C-p</kbd> `widget-backward`
+   * <kbd>p</kbd>   `widget-backward`
+   * <kbd>k</kbd>   `widget-backward`
+   * <kbd>o</kbd>   `verilog-ext-hierarchy-twidget-nav-open-other-window`
+   * <kbd>C-o</kbd> `verilog-ext-hierarchy-twidget-nav-open-other-window`
+   * <kbd>C-j</kbd> `verilog-ext-hierarchy-twidget-nav-open`
+
 ## Outshine
 The [outshine](https://github.com/alphapapa/outshine) package brings the look and feel of Org Mode to other major modes.
 
-`verilog-ext` provides the major mode `verilog-ext-hierarchy-twidget-nav-mode` to navigate the hierarchy with the following keybindings:
+`verilog-ext` provides the major mode `verilog-ext-hierarchy-outshine-nav-mode` to navigate the hierarchy with the following keybindings:
 
 * Hide/Show
   * <kbd>a</kbd>       `outline-show-all`
@@ -138,20 +157,4 @@ The [outshine](https://github.com/alphapapa/outshine) package brings the look an
   * <kbd>C-j</kbd>     `verilog-ext-hierarchy-outshine-jump-to-file`
 
 
-
-## hierarchy.el
-The [hierarchy](https://github.com/DamienCassou/hierarchy) package is integrated into Emacs core since 28.1.
-
-`verilog-ext` provides the major mode `verilog-ext-hierarchy-outshine-nav-mode` to navigate the hierarchy with the following keybindings:
-
-   * <kbd>SPC</kbd> `widget-button-press`
-   * <kbd>C-n</kbd> `widget-forward`
-   * <kbd>n</kbd>   `widget-forward`
-   * <kbd>j</kbd>   `widget-forward`
-   * <kbd>C-p</kbd> `widget-backward`
-   * <kbd>p</kbd>   `widget-backward`
-   * <kbd>k</kbd>   `widget-backward`
-   * <kbd>o</kbd>   `verilog-ext-hierarchy-twidget-nav-open-other-window`
-   * <kbd>C-o</kbd> `verilog-ext-hierarchy-twidget-nav-open-other-window`
-   * <kbd>C-j</kbd> `verilog-ext-hierarchy-twidget-nav-open`
 
