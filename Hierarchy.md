@@ -90,16 +90,17 @@ To configure it explicitly:
 (setq verilog-ext-hierarchy-backend 'vhier)
 ```
 
-By default `verilog-ext-vhier-current-file` will look at the list of
-current Verilog open buffers and their corresponding directories to
-search for modules. In case there is some missing module or an error
-related with compilation order, you can customize the variable
-`verilog-ext-hierarchy-vhier-command-file` and set a command file that can
-include a list of the files/includes used for hierarchy extraction,
-according to [`vhier` syntax](https://metacpan.org/pod/vhier). E.g:
+By default `verilog-ext-hierarchy-current-buffer` with the `vhier`
+backend will look at the list of current Verilog open buffers and
+their corresponding directories to search for modules. In case there
+is some missing module or an error related with compilation order, you
+can customize the variable `verilog-ext-hierarchy-vhier-command-file`
+and set a command file that can include a list of the files/includes
+used for hierarchy extraction, according to [`vhier`
+syntax](https://metacpan.org/pod/vhier). E.g:
 
 ```elisp
-(setq verilog-ext-vhier-command-file "~/my-verilog-project/commands.f")
+(setq verilog-ext-hierarchy-vhier-command-file "~/my-verilog-project/commands.f")
 ```
 
 And being the content of `commands.f`:
