@@ -65,7 +65,7 @@ Uses Tree-sitter parser to generate a database of current [workspace](https://gi
   - Much faster than `builtin`
 
 - Cons:
-  - Requires setting up `tree-sitter`: [check this link](https://github.com/gmlarumbe/verilog-ext/wiki/Tree-sitter)
+  - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/verilog-ext/wiki/Tree-sitter)
   - Does not perform elaboration (e.g will not expand generate blocks)
 
 ``` elisp
