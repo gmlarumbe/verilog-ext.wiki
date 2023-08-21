@@ -20,37 +20,15 @@ $ test/scripts/install-ts-grammar.sh
 Previous script will install `libtree-sitter-verilog.so` at `$HOME/.emacs.d/tree-sitter`.
 
 ## Installation ##
-`verilog-ts-mode` is still not available on MELPA archive.
+`verilog-ts-mode` will be automatically installed as it is a dependency of `verilog-ext`.
 
-In case you want to try it or contribute it is needed to download it
-manually or use `straight` with the following recipe:
-
-```elisp
-(use-package verilog-ext
-  :straight (:host github :repo "gmlarumbe/verilog-ext"
-             :files (:defaults "snippets" "ts-mode/*.el"))
-```
+If you only want to experiment with tree-sitter, `verilog-ts-mode` is
+also available on MELPA as a separate package.
 
 ## Usage ##
 Once Tree-sitter has been properly configured for Emacs 29 the following commands should return `t`:
 ```elisp
 (treesit-available-p)
 (treesit-language-available-p 'verilog)
-```
-
-And the following snippet could be used as an example configuration to open Verilog files with `verilog-ts-mode`:
-```elisp
-(use-package verilog-ext
-  :straight (:host github :repo "gmlarumbe/verilog-ext"
-             :files (:defaults "snippets" "ts-mode/*.el"))
-  :after verilog-mode
-  :demand
-  :hook ((verilog-mode . verilog-ext-mode))
-  :mode (("\\.v\\'"   . verilog-ts-mode)
-         ("\\.sv\\'"  . verilog-ts-mode)
-         ("\\.vh\\'"  . verilog-ts-mode)
-         ("\\.svh\\'" . verilog-ts-mode))
-  :config
-  (verilog-ext-mode-setup))
 ```
 
