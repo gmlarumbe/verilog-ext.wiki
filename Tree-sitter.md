@@ -22,8 +22,8 @@ Previous script will install `libtree-sitter-verilog.so` at `$HOME/.emacs.d/tree
 ## Installation ##
 `verilog-ts-mode` will be automatically installed as it is a dependency of `verilog-ext`.
 
-If you only want to experiment with tree-sitter, `verilog-ts-mode` is
-also available on MELPA as a separate package.
+If you only want to experiment with tree-sitter, without the rest of features provided by `verilog-ext`,
+`verilog-ts-mode` is also available on MELPA as a separate package.
 
 ## Usage ##
 Once Tree-sitter has been properly configured for Emacs 29 the following commands should return `t`:

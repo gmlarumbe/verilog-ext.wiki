@@ -2,8 +2,8 @@
 
 First make sure that `hierarchy` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
-`verilog-ext` supports two different backends to extract the hierarchy
-(`builtin` and `vhier`) and two different frontends to display it
+`verilog-ext` supports three different backends to extract the hierarchy
+(`builtin`, `tree-sitter` and `vhier`) and two different frontends to display it
 (`hierarchy.el` and `outshine`).
 
 By default the `builtin` backend with the `hierarchy.el` frontend will be chosen.
@@ -20,8 +20,8 @@ Example usage:
 
 - Second, analyze the hierarchy of your [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) by one of these two methods:
 
-   * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
-   * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
+   * `M-x verilog-ext-workspace-hierarchy-parse RET`
+   * `M-x verilog-ext-workspace-hierarchy-parse-async RET`
 
 - And finally extract it by running:
 
@@ -35,8 +35,8 @@ This is the default backend unless `vhier` binary is in the $PATH.
 
 It is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and analyze project modules through one of these methods:
 
-   * `M-x verilog-ext-workspace-hierarchy-builtin-parse RET`
-   * `M-x verilog-ext-workspace-hierarchy-builtin-parse-async RET`
+   * `M-x verilog-ext-workspace-hierarchy-parse RET`
+   * `M-x verilog-ext-workspace-hierarchy-parse-async RET`
 
 A hierarchy database will be created and cached so that it is kept for future sessions.
 
@@ -56,6 +56,20 @@ To configure it explicitly:
 If you need to override the default search of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) files:
 ``` elisp
 (setq verilog-ext-hierarchy-builtin-dirs '("/my/dir/to/analyze1" "/my/dir/to/analyze2""))
+```
+
+## Tree-sitter
+Uses Tree-sitter parser to generate a database of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
+
+- Pros:
+  - Much faster than `builtin`
+
+- Cons:
+  - Requires setting up `tree-sitter`: [check this link](https://github.com/gmlarumbe/verilog-ext/wiki/Tree-sitter)
+  - Does not perform elaboration (e.g will not expand generate blocks)
+
+``` elisp
+(setq verilog-ext-hierarchy-backend 'tree-sitter)
 ```
 
 
