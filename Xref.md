@@ -2,6 +2,11 @@
 
 First make sure that `xref` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
+Next select which backend you want to use for tags collection: `builtin` or `tree-sitter` if available.
+   ```elisp
+   (setq verilog-ext-tags-backend 'tree-sitter)
+   ```
+
 Then, it is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and gather project tags through one of these methods:
 
    * `M-x verilog-ext-workspace-get-tags RET`
@@ -24,8 +29,12 @@ Cons:
 
 The builtin `xref` backend uses internal Emacs lisp parser engine to search for definitions
 and references and might not be completely accurate. For example, definitions of multiple variables
-in one line are not supported and therefore will not be found. If you need something more reliable
-consider alternatives from next section.
+in one line are not supported and therefore will not be found.
+
+These cons can be solved by using `tree-sitter` backend instead of `builtin`. Even though it is
+still under development, it is already much faster and accurate.
+
+If you need something readily available and more reliable consider alternatives from next section.
 
 
 # Alternatives
