@@ -22,8 +22,8 @@ modules/classes through some of these variables. For example, to add
 the UVM sources for `slang`:
 
 ``` elisp
-(setq verilog-ext-flycheck-slang-include-path (list (file-name-concat (getenv "UVM_HOME") "src")))
-(setq verilog-ext-flycheck-slang-file-list (list (file-name-concat (getenv "UVM_HOME") "src/uvm_pkg.sv")))
+(setq verilog-ext-flycheck-slang-include-path `(,(file-name-concat (getenv "UVM_HOME") "src")))
+(setq verilog-ext-flycheck-slang-file-list `(,(file-name-concat (getenv "UVM_HOME") "src/uvm_pkg.sv")))
 ```
 
 By default some linters will also look for modules/classes in the list
@@ -64,6 +64,6 @@ And being the content of `commands.f`, e.g:
 * `verilog-ext-flycheck-mode` is bound by default to <kbd>C-c C-f</kbd>.
 * If run with `prefix-arg` <kbd>C-u C-c C-f</kbd> it allows selection of current active linter. This is particularly useful if switching between RTL and Verification code
   * Verilator is quite effective for RTL code but does not support SystemVerilog verification constructs
-  * Verible can be very useful for one-file linting for Verification files, but might be less efective than verilator for RTL
+  * Verible can be very useful for one-file linting for Verification files, but might be less efective than Verilator for RTL
 
 
