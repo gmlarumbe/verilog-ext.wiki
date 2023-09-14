@@ -58,8 +58,8 @@ sudo apt-get install silversearcher-ag
 ```
 * [Manually](https://github.com/ggreer/the_silver_searcher)
 
-To install `ripgrep` you need a version that has PCRE2 support:
-* For [Ubuntu/Debian](https://github.com/BurntSushi/ripgrep#installation), the one available via `apt-get` on default PPAs might not have PCRE2 enabled.
+For `ripgrep` you need to install a version that supports PCRE2:
+* For [Ubuntu/Debian](https://github.com/BurntSushi/ripgrep#installation) the one available via `apt-get` on default PPAs might not have PCRE2 enabled.
 Therefore the command below is recommended:
 ```shell
 $ curl -LO https://github.com/BurntSushi/ripgrep/releases/download/13.0.0/ripgrep_13.0.0_amd64.deb
