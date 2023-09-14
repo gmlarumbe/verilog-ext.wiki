@@ -1,9 +1,8 @@
 `verilog-ext` provides many faces that inherit from existing ones in
 Emacs 29. This is done in order to avoid having default faces that
-might not be suitable for different themes. The drawback is that if
-you are using an older version many of the faces will not be displayed by default.
+might not be suitable for different themes.
 
-However this can be customized with very little configuration.
+The default values for these faces can be customized with very little configuration.
 
 # Configuration
 
