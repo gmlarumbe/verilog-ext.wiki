@@ -30,6 +30,10 @@ will only align built-in types. If you want it to also work on user
 defined types it is needed to specify which are those types. This
 feature automates the process of extracting current workspace typedefs.
 
+## verilog-ts-mode ##
+
+This feature is not needed if using `verilog-ts-mode` as it is able to
+parse any data type.
 
 
 
