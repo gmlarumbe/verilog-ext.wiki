@@ -1,4 +1,4 @@
-## Verilog-mode ##
+## verilog-mode ##
 
 Latest `verilog-mode` version is required since `verilog-ext` relies
 on much of its latest patches to work correctly. The version included with
@@ -17,7 +17,7 @@ update automatically the version for `verilog-mode`.
 * Other installation methods
   * Refer to [verilog-mode](https://github.com/veripool/verilog-mode) installation options
 
-## Verilog-ts-mode ##
+## verilog-ts-mode ##
 
 Installing `verilog-ext` through `package.el` or `straight` will
 install automatically `verilog-ts-mode` since it is a dependency.
