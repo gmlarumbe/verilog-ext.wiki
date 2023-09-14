@@ -3,7 +3,7 @@
 ## Installation ##
 
 * Download [verible tools](https://github.com/chipsalliance/verible): `verible-verilog-format`
-* Make them available to the $PATH
+* Make them available in the $PATH
 
 Shell commands example:
 ```shell
