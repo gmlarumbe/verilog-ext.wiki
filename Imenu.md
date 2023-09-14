@@ -11,7 +11,15 @@ The enhanced Imenu index extracted by `verilog-ext` can be used by any completio
 [`imenu-list`](https://github.com/bmag/imenu-list) is a recommended package to visualize some level of nesting in verification environments (e.g. methods within classes).
 
 
-## Known issues/limitations ##
-For large files it could take a long time for `verilog-ext` to parse it completely and find instances, resulting in long load times.
+## verilog-ts-mode ##
 
-Expectations are that `verilog-ts-mode` will solve this issue since `tree-sitter` is able to parse instances many times faster than `verilog-ext`.
+`verilog-ts-mode` ignores the `imenu` function provided by `verilog-ext` and uses its own.
+
+
+## Known issues/limitations ##
+For large files it could take a long time for `verilog-ext` to parse
+it completely and find instances, resulting in long load times.
+
+`verilog-ts-mode` solves this issue since parsing is much faster and efficient.
+
+
