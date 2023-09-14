@@ -1,7 +1,8 @@
 ## Verilog-mode ##
 
 Latest `verilog-mode` version is required since `verilog-ext` relies
-on much of its latest patches to work correctly.
+on much of its latest patches to work correctly. The version included with
+Emacs is not tested and most likely will not work.
 
 Installing `verilog-ext` through `package.el` or `straight` will
 update automatically the version for `verilog-mode`.
@@ -15,6 +16,19 @@ update automatically the version for `verilog-mode`.
 
 * Other installation methods
   * Refer to [verilog-mode](https://github.com/veripool/verilog-mode) installation options
+
+## Verilog-ts-mode ##
+
+Installing `verilog-ext` through `package.el` or `straight` will
+install automatically `verilog-ts-mode` since it is a dependency.
+
+It will still be needed to install tree-sitter and Verilog grammar
+to use tree-sitter as a backend for some `verilog-ext` features.
+
+`verilog-ts-mode` has instructions about how to set up tree-sitter:
+  * [Tree-sitter](https://github.com/gmlarumbe/verilog-ts-mode#requirements)
+  * [Verilog grammar](https://github.com/gmlarumbe/verilog-ts-mode#tree-sitter-grammar)
+
 
 ## Binaries ##
 
