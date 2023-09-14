@@ -51,13 +51,19 @@ This functionality requires setting up a backend for `xref` and add it to `xref-
 ## Jump to parent module ##
 Running `verilog-ext-workspace-jump-to-parent-module` (<kbd>C-M-.</kbd>) will run `ag` or `ripgrep`, depending on the value of `verilog-ext-jump-to-parent-module-engine`, and will try to find instantiations of current file module definition on current workspace.
 
-To install `ag` and `ripgrep`:
+To install `ag`:
 * For Ubuntu/Debian:
 ```shell
-sudo apt-get install silversearcher-ag ripgrep
+sudo apt-get install silversearcher-ag
 ```
-* Manually
-  * [`ag`](https://github.com/ggreer/the_silver_searcher)
-  * [`ripgrep`](https://github.com/BurntSushi/ripgrep)
+* [Manually](https://github.com/ggreer/the_silver_searcher)
 
+To install `ripgrep` you need a version that has PCRE2 support:
+* For [Ubuntu/Debian](https://github.com/BurntSushi/ripgrep#installation), the one available via `apt-get` on default PPAs might not have PCRE2 enabled.
+Therefore the command below is recommended:
+```shell
+$ curl -LO https://github.com/BurntSushi/ripgrep/releases/download/13.0.0/ripgrep_13.0.0_amd64.deb
+$ sudo dpkg -i ripgrep_13.0.0_amd64.deb
+```
+* [Manually](https://github.com/BurntSushi/ripgrep)
 
