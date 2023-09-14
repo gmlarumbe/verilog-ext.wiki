@@ -65,7 +65,7 @@ Uses Tree-sitter parser to generate a database of current [workspace](https://gi
   - Much faster than `builtin`
 
 - Cons:
-  - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/verilog-ext/wiki/Tree-sitter)
+  - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/verilog-ts-mode#requirements)
   - Does not perform elaboration (e.g will not expand generate blocks)
 
 ``` elisp
@@ -106,12 +106,15 @@ To configure it explicitly:
 
 By default `verilog-ext-hierarchy-current-buffer` with the `vhier`
 backend will look at the list of current Verilog open buffers and
-their corresponding directories to search for modules. In case there
-is some missing module or an error related with compilation order, you
-can customize the variable `verilog-ext-hierarchy-vhier-command-file`
-and set a command file that can include a list of the files/includes
-used for hierarchy extraction, according to [`vhier`
-syntax](https://metacpan.org/pod/vhier). E.g:
+their corresponding directories to search for modules. If you do not want
+to include these in the `vhier` search simply set the customizable variable
+`verilog-ext-hierarchy-vhier-use-open-buffers` to nil.
+
+In case there is some missing module or an error related with
+compilation order, you can customize the variable
+`verilog-ext-hierarchy-vhier-command-file` and set a command file that
+can include a list of the files/includes used for hierarchy
+extraction, according to [`vhier` syntax](https://metacpan.org/pod/vhier). E.g:
 
 ```elisp
 (setq verilog-ext-hierarchy-vhier-command-file "~/my-verilog-project/commands.f")
