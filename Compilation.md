@@ -2,7 +2,7 @@
 
 First make sure that `compilation` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
-Then, it might be needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing.
+Then, it is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables to determine the file list.
 
 ## Compilation with syntax highligting and jump to error
 
@@ -46,7 +46,7 @@ Provide function to preprocess files based on binary: `verilator`, `iverilog` or
 
 ## Makefile based development ##
 
-Provide functions to create a Makefile from a template on the workspace root and to compile targets
+Provide functions to create a Makefile from a template on the workspace root and to compile targets:
 
    - `verilog-ext-workspace-makefile-create`
    - `verilog-ext-workspace-makefile-compile`
