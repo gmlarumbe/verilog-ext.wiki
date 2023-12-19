@@ -49,7 +49,10 @@ This functionality requires setting up a backend for `xref` and add it to `xref-
 
 
 ## Jump to parent module ##
-Running `verilog-ext-workspace-jump-to-parent-module` (<kbd>C-M-.</kbd>) will run `ag` or `ripgrep`, depending on the value of `verilog-ext-jump-to-parent-module-engine`, and will try to find instantiations of current file module definition on current workspace.
+Running `verilog-ext-jump-to-parent-module` (<kbd>C-M-.</kbd>) will
+run `ag` or `ripgrep`, depending on the value of
+`verilog-ext-jump-to-parent-module-engine`, and will try to find
+instantiations of current file module definition on current project.
 
 To install `ag`:
 * For Ubuntu/Debian:
