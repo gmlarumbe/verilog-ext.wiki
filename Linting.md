@@ -26,12 +26,12 @@ the UVM sources for `slang`:
 (setq verilog-ext-flycheck-slang-file-list `(,(file-name-concat (getenv "UVM_HOME") "src/uvm_pkg.sv")))
 ```
 
-By default some linters will also look for modules/classes in the list
-of current open Verilog files and directories. To disable this
+Some linters will also look for modules/classes in the list
+of current open Verilog files and directories if set. To enable this
 functionality:
 
 ``` elisp
-(setq verilog-ext-flycheck-use-open-buffers nil)
+(setq verilog-ext-flycheck-use-open-buffers t)
 ```
 
 Other linters, such as `verible`, will only parse current file without trying
