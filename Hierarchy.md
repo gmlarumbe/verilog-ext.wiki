@@ -6,22 +6,55 @@ First make sure that `hierarchy` has been included in `verilog-ext-feature-list`
 (`builtin`, `tree-sitter` and `vhier`) and two different frontends to display it
 (`hierarchy.el` and `outshine`).
 
-By default the `builtin` backend with the `hierarchy.el` frontend will be chosen.
+By default the `tree-sitter` backend will be chosen if available. Otherwise it will fall back on the `builtin` backend.
+The `hierarchy.el` frontend will be always the default.
 
 Example usage:
 
-- First setup [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) and proper variable values:
-
-  ``` elisp
-  ;; These are the default values, unless vhier is in the $PATH
-  (setq verilog-ext-hierarchy-backend 'builtin)
-  (setq verilog-ext-hierarchy-frontend 'hierarchy)
+- First setup the variable `verilog-ext-project-alist`:
+  ```elisp
+  (setq verilog-ext-project-alist
+        `(("ucontroller"
+           :root "/home/gonz/Repos/larumbe/ucontroller"
+           :files ("src/pkg/global_pkg.sv"
+                   "src/alu/rtl/alu.sv"
+                   "src/misc/rtl/bin2bcd.sv"
+                   "src/cpu/rtl/cpu.sv"
+                   "src/dma/rtl/dma.sv"
+                   "src/dma/rtl/dma_arbiter.sv"
+                   "src/dma/rtl/dma_rx.sv"
+                   "src/dma/rtl/dma_tx.sv"
+                   "src/uart/rtl/fifo_wrapper.sv"
+                   "src/ram/rtl/gp_ram.sv"
+                   "src/ram/rtl/ram.sv"
+                   "src/top/rtl/ram_arbiter.sv"
+                   "src/ram/rtl/regs_ram.sv"
+                   "src/uart/rtl/sreg.sv"
+                   "src/uart/rtl/uart.sv"
+                   "src/uart/rtl/uart_rx.sv"
+                   "src/uart/rtl/uart_tx.sv"
+                   "src/top/rtl/ucontroller.sv"
+                   "src/uart/tb/fifo_generator_0_sim_netlist.v"
+                   "src/top/tb/tb_clocks.sv"
+                   "src/top/tb/tb_program.sv"
+                   "src/top/tb/tb_top.sv"
+                   "src/dma/tb/tb_dma.sv"
+                   "src/alu/tb/tb_alu.sv"
+                   "src/misc/tb/tb_bin2bcd.sv"
+                   "src/cpu/tb/tb_cpu.sv"
+                   "src/ram/tb/tb_ram.sv"
+                   "src/uart/tb/tb_uart.sv")
+           :ignore-files ("src/uart/tb/fifo_generator_0_sim_netlist.v")
+           :compile-cmd "make tb_top" ; command used to compile current project
+           ;; `vhier' related properties
+           :command-file nil       ; vhier command file
+           :lib-search-path nil))) ; list of dirs to look for include directories or libraries
   ```
 
-- Second, analyze the hierarchy of your [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) by one of these two methods:
+- Second, analyze the hierarchy of your project visiting top file module buffer and running one of these two commands:
 
-   * `M-x verilog-ext-workspace-hierarchy-parse RET`
-   * `M-x verilog-ext-workspace-hierarchy-parse-async RET`
+   * `M-x verilog-ext-hierarchy-parse RET`
+   * `M-x verilog-ext-hierarchy-parse-async RET`
 
 - And finally extract it by running:
 
@@ -30,13 +63,13 @@ Example usage:
 # Backends
 
 ## Builtin
-Uses internal Emacs lisp SystemVerilog parser to generate a database of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
-This is the default backend unless `vhier` binary is in the $PATH.
+Uses internal Emacs lisp SystemVerilog parser to generate a database of current project modules to extract the hierarchy.
 
-It is needed to set [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) variables for file parsing and analyze project modules through one of these methods:
+It is also needed to set the variable `vhdl-ext-project-alist` for file
+parsing and analyze project modules through one of these commands:
 
-   * `M-x verilog-ext-workspace-hierarchy-parse RET`
-   * `M-x verilog-ext-workspace-hierarchy-parse-async RET`
+   * `M-x verilog-ext-hierarchy-parse RET`
+   * `M-x verilog-ext-hierarchy-parse-async RET`
 
 A hierarchy database will be created and cached so that it is kept for future sessions.
 
@@ -53,13 +86,8 @@ To configure it explicitly:
 (setq verilog-ext-hierarchy-backend 'builtin)
 ```
 
-If you need to override the default search of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) files:
-``` elisp
-(setq verilog-ext-hierarchy-builtin-dirs '("/my/dir/to/analyze1" "/my/dir/to/analyze2""))
-```
-
 ## Tree-sitter
-Uses Tree-sitter parser to generate a database of current [workspace](https://github.com/gmlarumbe/verilog-ext/#workspace) modules to extract the hierarchy.
+Uses Tree-sitter parser to generate a database of current project modules to extract the hierarchy.
 
 - Pros:
   - Much faster than `builtin`
@@ -105,19 +133,26 @@ To configure it explicitly:
 ```
 
 By default `verilog-ext-hierarchy-current-buffer` with the `vhier`
-backend will look at the list of current Verilog open buffers and
-their corresponding directories to search for modules. If you do not want
-to include these in the `vhier` search simply set the customizable variable
-`verilog-ext-hierarchy-vhier-use-open-buffers` to nil.
+backend will look only at the list of files included in `verilog-ext-project-alist`.
+If you also want to include the list of current Verilog open buffers and
+their corresponding directories to search for modules, simply set the customizable variable
+`verilog-ext-hierarchy-vhier-use-open-buffers` to non-nil.
 
 In case there is some missing module or an error related with
-compilation order, you can customize the variable
-`verilog-ext-hierarchy-vhier-command-file` and set a command file that
-can include a list of the files/includes used for hierarchy
+compilation order, you might need to set the `verilog-ext-project-alist` property `:command-file`
+and set a command file that can include a list of the files/includes used for hierarchy
 extraction, according to [`vhier` syntax](https://metacpan.org/pod/vhier). E.g:
 
 ```elisp
-(setq verilog-ext-hierarchy-vhier-command-file "~/my-verilog-project/commands.f")
+  (setq verilog-ext-project-alist
+        `(("ucontroller"
+           :root "/home/gonz/Repos/larumbe/ucontroller"
+           :files ("src/pkg/global_pkg.sv"
+           ;; ...
+           ;; ...
+           ;; `vhier' related properties
+           :command-file "commands.f" ; vhier command file
+           :lib-search-path nil)))    ; list of dirs to look for include directories or libraries
 ```
 
 And being the content of `commands.f`:
@@ -127,7 +162,6 @@ And being the content of `commands.f`:
 ~/my-verilog-project/src/my_pkg.sv
 +define+SYNTHESIS+0
 ```
-
 
 # Frontends
 
