@@ -24,7 +24,10 @@
     ```
 
 ## Configuration ##
-Depending on the Language Server you are using different configuration methods exist, such as YAML, JSON or TOML files placed at the workspace root. To know how to configure each Language Server refer to their respective documentation.
+Depending on the Language Server you are using different configuration
+methods exist, such as YAML, JSON or TOML files placed at the
+project root. To know how to configure each Language Server refer to
+their respective documentation.
 
 ### svlangserver ##
 Configuration of `svlangserver` can be done exclusively through Emacs customization.
