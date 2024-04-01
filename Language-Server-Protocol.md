@@ -13,10 +13,13 @@
   ```
 * Configure `verilog-ext` to connect to that server:
   * Interactively:
+    * For `lsp-bridge`: <kbd>M-x</kbd> `verilog-ext-lsp-bridge-set-server`<kbd>RET</kbd> `ve-svlangserver`
     * For `lsp-mode`: <kbd>M-x</kbd> `verilog-ext-lsp-set-server`<kbd>RET</kbd> `ve-svlangserver`
     * For `eglot`: <kbd>M-x</kbd> `verilog-ext-eglot-set-server`<kbd>RET</kbd> `ve-svlangserver`
   * Programatically:
     ```elisp
+    ;; For `lsp-bridge:
+    (verilog-ext-lsp-bridge-set-server 've-svlangserver)
     ;; For `lsp-mode':
     (verilog-ext-lsp-set-server 've-svlangserver)
     ;; For `eglot':
@@ -44,3 +47,17 @@ In addition, some functions are defined to execute server commands to build the 
 * Provided by `eglot` and `verilog-ext`:
   * `verilog-ext-eglot-svlangserver-build-index`
   * `verilog-ext-eglot-svlangserver-report-hierarchy`
+
+`lsp-bridge` provides the configuration file `langserver/svlangserver.json`. Set the value that better suits
+your needs in the `settings` field:
+
+``` json
+  "settings": {
+    "systemverilog.includeIndexing": ["**/*.{sv,svh}"],
+    "systemverilog.excludeIndexing": ["test/**/*.sv*"],
+    "systemverilog.defines" : [],
+    "systemverilog.launchConfiguration": "verilator -sv -Wall --lint-only",
+    "systemverilog.formatCommand": "verible-verilog-format"
+  }
+```
+
