@@ -16,6 +16,7 @@
     * For `lsp-bridge`: <kbd>M-x</kbd> `verilog-ext-lsp-bridge-set-server`<kbd>RET</kbd> `ve-svlangserver`
     * For `lsp-mode`: <kbd>M-x</kbd> `verilog-ext-lsp-set-server`<kbd>RET</kbd> `ve-svlangserver`
     * For `eglot`: <kbd>M-x</kbd> `verilog-ext-eglot-set-server`<kbd>RET</kbd> `ve-svlangserver`
+    * For `lspce`: <kbd>M-x</kbd> `verilog-ext-lspce-set-server`<kbd>RET</kbd> `ve-svlangserver`
   * Programatically:
     ```elisp
     ;; For `lsp-bridge:
@@ -24,6 +25,8 @@
     (verilog-ext-lsp-set-server 've-svlangserver)
     ;; For `eglot':
     (verilog-ext-eglot-set-server 've-svlangserver)
+    ;; For `lspce':
+    (verilog-ext-lspce-set-server 've-svlangserver)
     ```
 
 ## Configuration ##
@@ -39,6 +42,8 @@ Configuration of `svlangserver` can be done exclusively through Emacs customizat
   *  `M-x customize-group RET lsp-verilog RET`
 * `verilog-ext-eglot` provides the variables `verilog-ext-eglot-svlangserver-*`
   *  `M-x customize-group RET verilog-ext-eglot RET`
+* `verilog-ext-lspce` provides the variables `verilog-ext-lspce-svlangserver-*`
+  *  `M-x customize-group RET verilog-ext-lspce RET`
 
 In addition, some functions are defined to execute server commands to build the index and extract the hierarchy:
 * Provided by `lsp-mode`:
@@ -47,6 +52,9 @@ In addition, some functions are defined to execute server commands to build the 
 * Provided by `eglot` and `verilog-ext`:
   * `verilog-ext-eglot-svlangserver-build-index`
   * `verilog-ext-eglot-svlangserver-report-hierarchy`
+* Provided by `lspce` and `verilog-ext`:
+  * `verilog-ext-lspce-svlangserver-build-index`
+  * `verilog-ext-lspce-svlangserver-report-hierarchy`
 
 `lsp-bridge` provides the configuration file `langserver/svlangserver.json`. Set the value that better suits
 your needs in the `settings` field:
