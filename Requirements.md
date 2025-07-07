@@ -59,7 +59,6 @@ If you want more information about these packages to change customization or ext
 * [hydra](https://github.com/abo-abo/hydra.git): tie related commands into a family of short bindings with a common prefix, used for templates
 * [apheleia](https://github.com/radian-software/apheleia): frontend for code formatter
 * [flycheck](https://www.flycheck.org/en/latest/): syntax checker for linters
-* [outshine](https://github.com/alphapapa/outshine): extension of outline-minor-mode used to navigate design hierarchy
 * [async](https://github.com/jwiegley/emacs-async): module for doing asynchronous processing in Emacs
 
 

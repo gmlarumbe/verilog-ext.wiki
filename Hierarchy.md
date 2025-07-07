@@ -4,7 +4,7 @@ First make sure that `hierarchy` has been included in `verilog-ext-feature-list`
 
 `verilog-ext` supports three different backends to extract the hierarchy
 (`builtin`, `tree-sitter` and `vhier`) and two different frontends to display it
-(`hierarchy.el` and `outshine`).
+(`hierarchy.el` and `outline`).
 
 By default the `tree-sitter` backend will be chosen if available. Otherwise it will fall back on the `builtin` backend.
 The `hierarchy.el` frontend will be always the default.
@@ -181,32 +181,32 @@ The [hierarchy](https://github.com/DamienCassou/hierarchy) package is integrated
    * <kbd>C-o</kbd> `verilog-ext-hierarchy-twidget-nav-open-other-window`
    * <kbd>C-j</kbd> `verilog-ext-hierarchy-twidget-nav-open`
 
-## Outshine
-The [outshine](https://github.com/alphapapa/outshine) package brings the look and feel of Org Mode to other major modes.
+## Outline
+The builtin `outline-minor-mode` brings the look and feel of Org Mode to other major modes.
 
-`verilog-ext` provides the major mode `verilog-ext-hierarchy-outshine-nav-mode` to navigate the hierarchy with the following keybindings:
+`verilog-ext` provides the major mode `verilog-ext-hierarchy-outline-nav-mode` to navigate the hierarchy with the following keybindings:
 
 * Hide/Show
   * <kbd>a</kbd>       `outline-show-all`
   * <kbd>i</kbd>       `outline-show-children`
   * <kbd>h</kbd>       `outline-show-children`
-  * <kbd>l</kbd>       `verilog-ext-hierarchy-outshine-nav-hide-sublevels`
+  * <kbd>l</kbd>       `outline-nav-hide-sublevels`
   * <kbd>I</kbd>       `outline-show-branches`
   * <kbd>;</kbd>       `outline-hide-other`
 * Movement
-  * <kbd>u</kbd>       `verilog-ext-hierarchy-outshine-nav-up-heading`
-  * <kbd>C-c C-u</kbd> `verilog-ext-hierarchy-outshine-nav-up-heading`
-  * <kbd>n</kbd>       `verilog-ext-hierarchy-outshine-nav-next-visible-heading`
-  * <kbd>j</kbd>       `verilog-ext-hierarchy-outshine-nav-next-visible-heading`
-  * <kbd>p</kbd>       `verilog-ext-hierarchy-outshine-nav-previous-visible-heading`
-  * <kbd>k</kbd>       `verilog-ext-hierarchy-outshine-nav-previous-visible-heading`
-  * <kbd>C-c C-n</kbd> `verilog-ext-hierarchy-outshine-nav-forward-same-level`
-  * <kbd>C-c C-p</kbd> `verilog-ext-hierarchy-outshine-nav-backward-same-level`
+  * <kbd>u</kbd>       `outline-up-heading`
+  * <kbd>C-c C-u</kbd> `outline-up-heading`
+  * <kbd>n</kbd>       `outline-next-visible-heading`
+  * <kbd>j</kbd>       `outline-next-visible-heading`
+  * <kbd>p</kbd>       `outline-previous-visible-heading`
+  * <kbd>k</kbd>       `outline-previous-visible-heading`
+  * <kbd>C-c C-n</kbd> `outline-forward-same-level`
+  * <kbd>C-c C-p</kbd> `outline-backward-same-level`
 * Jump
-  * <kbd>o</kbd>       `verilog-ext-hierarchy-outshine-jump-to-file-other-window`
-  * <kbd>C-o</kbd>     `verilog-ext-hierarchy-outshine-jump-to-file-other-window`
-  * <kbd>RET</kbd>     `verilog-ext-hierarchy-outshine-jump-to-file`
-  * <kbd>C-j</kbd>     `verilog-ext-hierarchy-outshine-jump-to-file`
+  * <kbd>o</kbd>       `verilog-ext-hierarchy-outline-jump-to-file-other-window`
+  * <kbd>C-o</kbd>     `verilog-ext-hierarchy-outline-jump-to-file-other-window`
+  * <kbd>RET</kbd>     `verilog-ext-hierarchy-outline-jump-to-file`
+  * <kbd>C-j</kbd>     `verilog-ext-hierarchy-outline-jump-to-file`
 
 
 
