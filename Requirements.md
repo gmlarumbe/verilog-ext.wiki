@@ -43,7 +43,7 @@ List of required binaries:
 
 For information on how to install/configure some of these binaries refer to the corresponding feature wiki page.
 
-You can also check Bash script `test-hdl/verilog/scripts/setup-env.sh` used in ERT regressions.
+You can also check Bash script `test/test-hdl/scripts/verilog/setup-env.sh` used in ERT regressions.
 
 ## Packages ##
 
