@@ -65,7 +65,7 @@ Example usage:
 ## Builtin
 Uses internal Emacs lisp SystemVerilog parser to generate a database of current project modules to extract the hierarchy.
 
-It is also needed to set the variable `vhdl-ext-project-alist` for file
+It is also needed to set the variable `verilog-ext-project-alist` for file
 parsing and analyze project modules through one of these commands:
 
    * `M-x verilog-ext-hierarchy-parse RET`
