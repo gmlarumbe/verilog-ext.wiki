@@ -1,3 +1,21 @@
+## verilog-ts-mode ##
+
+This feature is not needed if using `verilog-ts-mode` as it is able to
+parse any data type.
+
+
+## Background ##
+
+This feature automates the process of extracting typedefs/classes from
+a set of files in directories and update variables to improve syntax
+highlighting and declaration alignment.
+
+By default `verilog-pretty-declarations` and `verilog-pretty-expr`
+will only align built-in types. If you want it to also work on user
+defined types it is needed to specify which are those types. This
+feature automates the process of extracting current project typedefs.
+
+
 # Configuration
 
 First make sure that `typedefs` has been included in
@@ -54,22 +72,6 @@ At this point, two new things should be working:
    * User types and class object declarations should be highlighted
    * Running `verilog-pretty-declarations` should also align these types
 
-
-## Background ##
-
-This feature automates the process of extracting typedefs/classes from
-a set of files in directories and update variables to improve syntax
-highlighting and declaration alignment.
-
-By default `verilog-pretty-declarations` and `verilog-pretty-expr`
-will only align built-in types. If you want it to also work on user
-defined types it is needed to specify which are those types. This
-feature automates the process of extracting current project typedefs.
-
-## verilog-ts-mode ##
-
-This feature is not needed if using `verilog-ts-mode` as it is able to
-parse any data type.
 
 
 
