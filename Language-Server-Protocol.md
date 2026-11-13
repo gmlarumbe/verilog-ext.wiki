@@ -4,6 +4,8 @@
 - [verible](https://github.com/chipsalliance/verible/tree/master/verilog/tools/ls)
 - [svls](https://github.com/dalance/svls)
 - [veridian](https://github.com/vivekmalneedi/veridian)
+- [slang-server](https://github.com/hudson-trading/slang-server)
+- [vide](https://github.com/pascal-lab/vide)
 
 ## Requirements ##
 * Make sure that Language Server binary you are using is in the $PATH:
