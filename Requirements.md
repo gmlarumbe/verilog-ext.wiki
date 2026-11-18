@@ -36,10 +36,10 @@ to use tree-sitter as a backend for some `verilog-ext` features.
 
 List of required binaries:
 - Definitions and references navigation: `global`, `gtags`, `universal-ctags`, `python`, `pygments`
-- Jump to parent module: `ag`, `ripgrep`
+- Jump to parent module: `ripgrep`
 - Hierarchy extraction: `vhier`
 - Linting: `verilator`, `iverilog`, `verible-verilog-lint`, `slang`, `svlint`, `surelog`, `xrun`/`hal`
-- LSP: `hdl_checker`, `svlangserver`, `verible-verilog-ls`, `svls`, `veridian`
+- LSP: `hdl_checker`, `svlangserver`, `verible-verilog-ls`, `svls`, `veridian`, `slang-server`, `vide`
 
 For information on how to install/configure some of these binaries refer to the corresponding feature wiki page.
 
@@ -54,7 +54,6 @@ If you want more information about these packages to change customization or ext
 * [verilog-ts-mode](https://github.com/gmlarumbe/verilog-ts-mode): SystemVerilog tree-sitter major-mode
 * [eglot](https://github.com/joaotavora/eglot): language server protocol client, bundled with Emacs 29
 * [lsp-mode](https://github.com/emacs-lsp/lsp-mode): language server protocol client
-* [ag](https://github.com/Wilfred/ag.el.git): frontend for the silversearcher, used to find parent module
 * [ripgrep](https://github.com/nlamirault/ripgrep.el.git): frontend for ripgrep, used to find parent module
 * [hydra](https://github.com/abo-abo/hydra.git): tie related commands into a family of short bindings with a common prefix, used for templates
 * [apheleia](https://github.com/radian-software/apheleia): frontend for code formatter
