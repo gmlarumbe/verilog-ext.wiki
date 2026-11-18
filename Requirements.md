@@ -54,7 +54,7 @@ If you want more information about these packages to change customization or ext
 * [verilog-ts-mode](https://github.com/gmlarumbe/verilog-ts-mode): SystemVerilog tree-sitter major-mode
 * [eglot](https://github.com/joaotavora/eglot): language server protocol client, bundled with Emacs 29
 * [lsp-mode](https://github.com/emacs-lsp/lsp-mode): language server protocol client
-* [ripgrep](https://github.com/nlamirault/ripgrep.el.git): frontend for ripgrep, used to find parent module
+* [ripgrep](https://github.com/dajva/rg.el): frontend for ripgrep, used to find parent module
 * [hydra](https://github.com/abo-abo/hydra.git): tie related commands into a family of short bindings with a common prefix, used for templates
 * [apheleia](https://github.com/radian-software/apheleia): frontend for code formatter
 * [flycheck](https://www.flycheck.org/en/latest/): syntax checker for linters
