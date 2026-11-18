@@ -90,7 +90,8 @@ To configure it explicitly:
 Uses Tree-sitter parser to generate a database of current project modules to extract the hierarchy.
 
 - Pros:
-  - Much faster than `builtin`
+  - Vastily outperforms `builtin`
+  - Faster and reliable
 
 - Cons:
   - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/verilog-ts-mode#requirements)
@@ -117,7 +118,7 @@ passed on the command line and outputs a tree of all of the filenames, modules, 
 
    - Pros:
      - Elaborates the design
-     - Faster and more reliable
+     - Faster and reliable
 
    - Cons:
      - Requires external tool
