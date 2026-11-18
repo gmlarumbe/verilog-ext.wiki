@@ -4,7 +4,7 @@ might not be suitable for different themes.
 
 The default values for these faces can be customized with very little configuration.
 
-# Configuration
+# `verilog-mode`
 
 First make sure that `font-lock` has been included in `verilog-ext-feature-list` before running `verilog-ext-mode-setup`.
 
@@ -40,7 +40,7 @@ There are two methods to configure faces:
   (set-face-attribute 'verilog-ext-font-lock-xilinx-attributes-face nil :foreground "orange1")
     ```
 
-# verilog-ts-mode
+# `verilog-ts-mode`
 Syntax highlighting of `verilog-ts-mode` is independent of the `verilog-ext` font lock configuration.
 
 To set it up there are also two methods:
