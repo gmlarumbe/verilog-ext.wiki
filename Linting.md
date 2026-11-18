@@ -63,7 +63,7 @@ And being the content of `commands.f`, e.g:
 ## Usage ##
 * `verilog-ext-flycheck-mode` is bound by default to <kbd>C-c C-f</kbd>.
 * If run with `prefix-arg` <kbd>C-u C-c C-f</kbd> it allows selection of current active linter. This is particularly useful if switching between RTL and Verification code
-  * Verilator is quite effective for RTL code but does not support SystemVerilog verification constructs
+  * Verilator is quite effective for RTL code but does not support SystemVerilog verification constructs (at the time of writing)
   * Verible can be very useful for one-file linting for Verification files, but might be less efective than Verilator for RTL
 
 
